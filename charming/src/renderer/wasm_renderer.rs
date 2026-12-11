@@ -106,6 +106,13 @@ impl WasmRenderer {
             .resize(to_value(&chart_size).expect("could not convert resize options to `JsValue`"));
     }
 
+    /// Dispose of a chart instance and free its resources, e.g. when the
+    /// component that rendered it is unmounted. The instance must not be used
+    /// afterwards.
+    pub fn dispose(echarts: &Echarts) -> Result<(), EchartsError> {
+        echarts.dispose().map_err(wasm_error)
+    }
+
     /// Prepare all source before applying options. Synchronous failures return `WasmError`.
     /// Existing instances are retained on failure; updates do not promise rollback.
     /// Later interaction callback errors are handled by the JavaScript runtime.

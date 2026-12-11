@@ -303,6 +303,9 @@ pub struct Chart {
     background_color: Option<Color>,
     mark_line: Option<MarkLine>,
     aria: Option<Aria>,
+    /// Use UTC instead of local time when formatting and parsing time values
+    #[serde(rename = "useUTC")]
+    use_utc: Option<bool>,
     series: Vec<Series>,
     #[serde(skip_serializing)]
     geo_map: Vec<GeoMap>,
